@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="author" content="Malek ElMasry (Am8li8)">
+  <title>معرب</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="card">
+    <img class="logo" src="assets/logo.svg" alt="معرب Moarrib">
+    <img class="slogan" src="assets/slogan.svg" alt="اكتب صح، حتى لو كتبت غلط">
+    <div class="divider"></div>
+
+    <!-- حقل الإدخال -->
+    <section class="panel panel-in">
+      <img class="title title-in" src="assets/write_text.svg" alt="اكتب النص">
+      <button id="paste" class="pill" type="button" title="لصق" aria-label="لصق النص">
+        <img class="lbl lbl-paste" src="assets/paste_text.svg" alt="">
+        <span class="ok" aria-hidden="true">✓</span>
+      </button>
+      <textarea id="input" class="field" spellcheck="false" autofocus aria-label="اكتب النص"></textarea>
+    </section>
+
+    <!-- حقل الناتج -->
+    <section class="panel panel-out">
+      <img class="title title-out" src="assets/right_text.svg" alt="النص المصحح">
+      <button id="copy" class="pill" type="button" title="نسخ" aria-label="نسخ النص">
+        <img class="lbl lbl-copy" src="assets/copy_text.svg" alt="">
+        <span class="ok" aria-hidden="true">✓</span>
+      </button>
+      <textarea id="output" class="field" spellcheck="false" readonly aria-label="النص المصحح"></textarea>
+    </section>
+
+    <!-- الأزرار: الاتجاه (يسار) + تحويل (يمين) -->
+    <button id="mode" class="btn btn-mode" type="button" title="تبديل الاتجاه" aria-label="تبديل الاتجاه">
+      <img id="lbl-en2ar" src="assets/en_ar.svg" alt="إنجليزي إلى عربي">
+      <img id="lbl-ar2en" src="assets/ar_en.svg" alt="عربي إلى إنجليزي" hidden>
+    </button>
+    <button id="convert" class="btn btn-convert" type="button" title="تحويل (Ctrl+Enter)" aria-label="تحويل">
+      <img src="assets/tahweel.svg" alt="تحويل">
+    </button>
+
+    <!-- التذييل -->
+    <img class="foot1" src="assets/all_right.svg" alt="جميع الحقوق محفوظة © 2026">
+    <p class="foot2">
+      <a id="more-link" href="https://telegra.ph/%D9%85%D8%B9%D8%B1%D8%A8-Moarrib-12-02" target="_blank" rel="noopener noreferrer" title="معرّب Moarrib — للمزيد من المعلومات">
+        <img src="assets/here_text.svg" alt="هنا">
+      </a>
+      <img class="more" src="assets/more_info.svg" alt="للمزيد من المعلومات من">
+    </p>
+  </main>
+
+  <script src="layout.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

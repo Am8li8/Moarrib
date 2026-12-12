@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Malek ElMasry (Am8li8)">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تثبيت إضافة معرب</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #111827; color: #e5e7eb;
+         font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif; }
+  main { width: min(660px, 92vw); padding: 32px 0; }
+  h1 { margin: 0 0 6px; font-size: 26px; color: #a5b4fc; }
+  p.sub { margin: 0 0 22px; color: #8b9cf0; }
+  ol { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 12px; }
+  li { counter-increment: s; background: #1f2937; border-radius: 18px; padding: 14px 56px 14px 18px; position: relative; line-height: 1.8; }
+  li::before { content: counter(s); position: absolute; right: 14px; top: 14px; width: 28px; height: 28px; border-radius: 50%;
+               background: #34d399; color: #111827; display: grid; place-items: center; font-weight: 700; }
+  b { color: #a5b4fc; }
+  kbd { background: #374151; border-radius: 6px; padding: 1px 7px; font: 13px/1.6 "Segoe UI", sans-serif; direction: ltr; display: inline-block; }
+  .copyline { margin-top: 8px; display: flex; gap: 10px; align-items: center; }
+  .copyline code { direction: ltr; flex: 1; overflow-wrap: anywhere; color: #34d399; font-size: 14px; user-select: all;
+                   background: #111827; border-radius: 10px; padding: 6px 10px; }
+  button { background: #34d399; color: #111827; border: 0; border-radius: 20px; padding: 7px 16px; font: inherit; cursor: pointer; white-space: nowrap; }
+  button:hover { background: #4ade80; }
+  .warn { margin: 0 0 18px; padding: 12px 16px; border-radius: 14px; background: #3b2a12; color: #fcd34d; line-height: 1.7; }
+  .note { margin-top: 16px; color: #8b9cf0; font-size: 14px; line-height: 1.8; }
+</style>
+</head>
+<body>
+<main>
+  <h1>تثبيت إضافة معرب</h1>
+  <div id="warn" class="warn" hidden></div>
+  <p class="sub">خطوات تتم مرة واحدة فقط، ثم تعمل الإضافة دائماً.</p>
+  <ol>
+    <li>افتح <b>صفحة الإضافات</b>: اضغط <kbd>Ctrl</kbd> + <kbd>L</kbd> للتوجه لشريط العنوان، ثم <kbd>Ctrl</kbd> + <kbd>V</kbd> للصق العنوان، ثم <kbd>Enter</kbd>.
+      <div class="copyline"><code id="addr">chrome://extensions</code><button type="button" data-copy="addr">نسخ العنوان</button></div>
+    </li>
+    <li>فعّل <b>وضع المطوّر</b> (Developer mode) من أعلى الصفحة.</li>
+    <li>اضغط <b>Load unpacked / تحميل إضافة غير مغلّفة</b>.</li>
+    <li>الصق <b>مسار المجلد</b> في خانة اسم المجلد، أو اخترْ المجلد المفتوح في المستكشف، ثم اضغط <b>Select Folder</b>.
+      <div class="copyline"><code id="path">…</code><button type="button" data-copy="path">نسخ المسار</button></div>
+    </li>
+    <li>ثبّت أيقونة <b>معرب</b> في شريط الأدوات من زر الإضافات (أيقونة قطعة البازل).</li>
+  </ol>
+  <p class="note">لماذا نلصق العنوان بدل فتحه تلقائياً؟ لأن المتصفحات تمنع البرامج وصفحات الويب من فتح صفحات <b>chrome://</b> لأسباب أمنية.
+    ولا تحذف مجلد الإضافة بعد التثبيت لأن المتصفح يقرأ الإضافة منه. وقد يعرض Chrome تنبيهاً عن إضافات وضع المطوّر عند كل تشغيل، وهذا طبيعي.</p>
+</main>
+<script>
+  const b = new URLSearchParams(location.search).get("b");
+  const pages = { chrome: "chrome://extensions", edge: "edge://extensions", brave: "brave://extensions",
+                  opera: "opera://extensions", vivaldi: "vivaldi://extensions" };
+  if (pages[b]) document.getElementById("addr").textContent = pages[b];
+
+  const warn = document.getElementById("warn");
+  if (b === "firefox") {
+    warn.textContent = "متصفحك الافتراضي هو Firefox، والإضافة مخصصة لمتصفحات Chromium (Chrome أو Edge أو Brave…). افتح هذه الصفحة في أحدها لتكمل الخطوات.";
+    warn.hidden = false;
+  } else if (b === "unknown") {
+    warn.textContent = "لم نتعرف على متصفحك الافتراضي. إن كان مبنياً على Chromium فالعنوان الأنسب غالباً chrome://extensions.";
+    warn.hidden = false;
+  }
+
+  let p = decodeURIComponent(location.pathname).replace(/^\//, "").replace(/\/[^/]*$/, "").replace(/\//g, "\\");
+  document.getElementById("path").textContent = p || "(مسار المجلد)";
+
+  document.querySelectorAll("button[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const text = document.getElementById(btn.dataset.copy).textContent;
+      const label = btn.textContent;
+      try { await navigator.clipboard.writeText(text); btn.textContent = "تم النسخ ✓"; setTimeout(() => (btn.textContent = label), 1500); }
+      catch (_) { prompt("انسخ النص:", text); }
+    });
+  });
+</script>
+</body>
+</html>
