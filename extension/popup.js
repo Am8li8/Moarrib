@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const { convert, detectDirection } = window.Moarrib;
+  const { convert } = window.Moarrib;
   const $ = (id) => document.getElementById(id);
   const input = $("input");
   const output = $("output");
@@ -14,30 +14,25 @@
     if (saved === "en2ar" || saved === "ar2en") mode = saved;
   } catch (_) { /* التخزين غير متاح: نستخدم الافتراضي */ }
 
-  // اتجاه النص (RTL/LTR) يتبع لغته في الحقلين
-  function applyDirection(el) {
-    const dir = detectDirection(el.value);
-    el.dir = dir;
-    el.style.textAlign = dir === "rtl" ? "right" : "left";
-  }
-
+  // مفتاح الاتجاه: النقر على أي نصف يختار اتجاهه (لا يحوّل تلقائياً)
   function renderMode() {
-    $("lbl-en2ar").hidden = mode !== "en2ar";
-    $("lbl-ar2en").hidden = mode !== "ar2en";
-    $("mode").title = mode === "en2ar" ? "إنجليزي إلى عربي — اضغط للتبديل" : "عربي إلى إنجليزي — اضغط للتبديل";
+    $("sw-en2ar").hidden = mode !== "en2ar";
+    $("sw-ar2en").hidden = mode !== "ar2en";
+    for (const [id, m] of [["pick-en2ar", "en2ar"], ["pick-ar2en", "ar2en"]]) {
+      $(id).classList.toggle("selected", mode === m);
+      $(id).setAttribute("aria-pressed", String(mode === m));
+    }
   }
-
-  // التبديل لا يحوّل تلقائياً
-  function toggleMode() {
-    mode = mode === "en2ar" ? "ar2en" : "en2ar";
+  function setMode(m) {
+    if (m === mode) return;
+    mode = m;
     try { localStorage.setItem(MODE_KEY, mode); } catch (_) {}
     renderMode();
   }
 
-  // النتيجة لا تظهر إلا بزر «تحويل» أو Ctrl+Enter
+  // النتيجة لا تظهر إلا بالنقر على لسان «تحويل» أو Ctrl+Enter
   function doConvert() {
     output.value = convert(input.value, mode);
-    applyDirection(output);
   }
 
   function flash(btn) {
@@ -51,11 +46,10 @@
       text = await navigator.clipboard.readText();
     } catch (_) {
       input.focus();
-      if (document.execCommand("paste")) { applyDirection(input); flash($("paste")); }
+      if (document.execCommand("paste")) flash($("paste"));
       return;
     }
     input.value = text;
-    applyDirection(input);
     input.focus();
     flash($("paste"));
   }
@@ -73,17 +67,19 @@
     flash($("copy"));
   }
 
-  $("mode").addEventListener("click", toggleMode);
+  $("pick-en2ar").addEventListener("click", () => setMode("en2ar"));
+  $("pick-ar2en").addEventListener("click", () => setMode("ar2en"));
   $("convert").addEventListener("click", doConvert);
   $("paste").addEventListener("click", pasteText);
   $("copy").addEventListener("click", copyText);
-  input.addEventListener("input", () => applyDirection(input));
   document.addEventListener("keydown", (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); doConvert(); }
+    if (!(e.ctrlKey || e.metaKey)) return;
+    if (e.key === "Enter") { e.preventDefault(); doConvert(); }
+    else if (e.key === "+" || e.key === "=") { e.preventDefault(); window.MoarribSize.bigger(); }   // تكبير النافذة
+    else if (e.key === "-") { e.preventDefault(); window.MoarribSize.smaller(); }                   // تصغيرها
+    else if (e.key === "0") { e.preventDefault(); window.MoarribSize.reset(); }                     // الحجم الافتراضي
   });
 
   renderMode();
-  applyDirection(input);
-  applyDirection(output);
   input.focus();
 })();

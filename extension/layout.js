@@ -51,7 +51,21 @@
     return "rtl";
   }
 
-  const api = { convert, detectDirection, EN_TO_AR, AR_TO_EN };
+  /**
+   * يكتشف اتجاه التصحيح تلقائياً من النص المحدد:
+   * أحرف عربية أكثر ← "ar2en" (كُتب عربياً بالخطأ ويُراد إنجليزي)، وإلا "en2ar".
+   */
+  function detectMode(text) {
+    let ar = 0, lat = 0;
+    for (const ch of text) {
+      const c = ch.codePointAt(0);
+      if ((c >= 0x0600 && c <= 0x06ff) || (c >= 0x0750 && c <= 0x077f) || (c >= 0xfb50 && c <= 0xfeff)) ar++;
+      else if ((c >= 0x41 && c <= 0x5a) || (c >= 0x61 && c <= 0x7a)) lat++;
+    }
+    return ar > lat ? "ar2en" : "en2ar";
+  }
+
+  const api = { convert, detectDirection, detectMode, EN_TO_AR, AR_TO_EN };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Moarrib = api;
 })(typeof self !== "undefined" ? self : this);

@@ -1,0 +1,2 @@
+ضع هنا ملف الخط: IBMPlexSansArabic-Medium.ttf
+Put the font file here: IBMPlexSansArabic-Medium.ttf

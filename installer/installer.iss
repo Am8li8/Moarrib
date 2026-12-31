@@ -2,7 +2,7 @@
 ; يُشغَّل عبر build.bat بعد بناء PyInstaller إلى build\dist\Moarrib
 
 #ifndef AppVersion
-  #define AppVersion "1.0.0"
+  #define AppVersion "2.0.0"
 #endif
 #define AppName   "Moarrib"
 #define AppExe    "Moarrib.exe"

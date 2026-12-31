@@ -1,0 +1,31 @@
+/* sizes/s70.css — أبعاد النافذة بمقاس 70% (1 وحدة تصميم = 0.70px). مولَّد؛ كله بالبكسل الصحيح حتى يبقى الرسم حاداً. */
+html, body { width: 616px; height: 518px; }
+
+.switch { left: 35px; top: 35px; width: 191px; height: 44px; }
+.half .hl { top: 5px; width: 95px; height: 33px; border-radius: 16px; }
+.half-l .hl { left: 5px; }
+.half-r .hl { left: -4px; }
+.brand { left: 423px; top: 35px; width: 158px; height: 44px; }
+
+.panel { left: 35px; width: 546px; height: 162px; }
+.panel-in  { top: 143px;  border-radius: 19px 19px 0 0; }
+.panel-out { top: 320px; border-radius: 0 0 19px 19px; }
+.field { left: 10px; top: 10px; width: 526px; height: 142px; }
+.panel-in  .field { border-radius: 16px 16px 0 0; }
+.panel-out .field { border-radius: 0 0 16px 16px; }
+
+.act .ok { width: 12px; height: 12px; }
+#paste { left: 23px; top: 15px; width: 42px; height: 23px; }
+#paste img { left: 4px; top: 4px; width: 34px; height: 15px; }
+#copy  { left: 22px;  top: 17px;  width: 32px;  height: 24px; }
+#copy img  { left: 4px; top: 4px; width: 24px; height: 16px; }
+
+.editor { padding: 3px 5px; font-size: 12px; line-height: 18px; }
+#input  { left: 5px;  top: 42px;  width: 515px;  height: 69px; }
+#output { left: 5px; top: 44px; width: 515px; height: 90px; }
+.editor::-webkit-scrollbar { width: 7px; }
+.editor::-webkit-scrollbar-thumb { border-width: 2px; border-radius: 7px; min-height: 24px; }
+
+.tab-ring { left: 59px; top: 267px; width: 95px; height: 38px; border-radius: 10px 10px 0 0; }
+.tab { left: 63px; top: 271px; width: 87px; height: 34px; border-radius: 8px 8px 0 0; }
+.tab img { width: 51px; height: 17px; }

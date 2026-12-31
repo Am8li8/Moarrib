@@ -4,10 +4,10 @@ setlocal EnableExtensions
 cd /d "%~dp0"
 set "ROOT=%~dp0"
 set "APP_NAME=Moarrib"
-set "APP_VERSION=1.0.0"
+set "APP_VERSION=2.0.0"
 
 echo ============================================
-echo   بناء معرب (Moarrib)
+echo   بناء معرب (Moarrib) %APP_VERSION%
 echo   المطور: Malek ElMasry (Am8li8)
 echo ============================================
 
@@ -21,25 +21,25 @@ python -c "import sys; p=sys.argv[1]; sys.exit(0 if (p.isascii() and ' ' not in 
 )
 
 echo.
-echo [1/4] تثبيت المتطلبات...
+echo [1/3] تثبيت المتطلبات...
 python -m pip install -r "%ROOT%requirements-build.txt" || goto :err
 
-echo [2/4] توليد الأيقونات وصور المعالج...
 if not exist "%ROOT%fonts\IBMPlexSansArabic-Medium.ttf" echo [تنبيه] الخط IBMPlexSansArabic-Medium.ttf غير موجود في fonts — سيعمل البرنامج بخط ويندوز البديل.
-python "%ROOT%tools\make_icons.py" || goto :err
+if not exist "%ROOT%assets\app.ico" echo [تنبيه] assets\app.ico غير موجود — سيُبنى البرنامج بأيقونة افتراضية.
 
-echo [3/4] بناء البرنامج (PyInstaller)...
+echo [2/3] بناء البرنامج (PyInstaller)...
 if exist "%ROOT%build" rmdir /s /q "%ROOT%build"
-python -m PyInstaller --noconfirm --clean --windowed --name %APP_NAME% ^
-  --icon "%ROOT%assets\app.ico" ^
-  --add-data "%ROOT%assets;assets" ^
-  --add-data "%ROOT%fonts;fonts" ^
-  --distpath "%ROOT%build\dist" --workpath "%ROOT%build\work" --specpath "%ROOT%build" ^
-  "%ROOT%src\app.py" || goto :err
+set "PYI_ARGS=--noconfirm --clean --windowed --name %APP_NAME% --paths "%ROOT%src" --add-data "%ROOT%assets;assets" --add-data "%ROOT%fonts;fonts" --distpath "%ROOT%build\dist" --workpath "%ROOT%build\work" --specpath "%ROOT%build""
+if exist "%ROOT%assets\app.ico" goto :withicon
+python -m PyInstaller %PYI_ARGS% "%ROOT%src\main.py" || goto :err
+goto :built
+:withicon
+python -m PyInstaller %PYI_ARGS% --icon "%ROOT%assets\app.ico" "%ROOT%src\main.py" || goto :err
+:built
 
 if not exist "%ROOT%release" mkdir "%ROOT%release"
 
-echo [4/4] إنشاء النسخة المحمولة (ZIP) وملف التثبيت...
+echo [3/3] إنشاء النسخة المحمولة (ZIP) وملف التثبيت...
 powershell -NoProfile -Command "Compress-Archive -Path '%ROOT%build\dist\%APP_NAME%' -DestinationPath '%ROOT%release\%APP_NAME%-Portable.zip' -Force" || goto :err
 
 set "ISCC=%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe"
