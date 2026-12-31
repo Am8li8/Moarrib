@@ -1,50 +1,127 @@
-# معرب (Moarrib) — اكتب صح، حتى لو كتبت غلط
+# معرّب | Moarrib
 
-يحوّل النص المكتوب بتخطيط لوحة المفاتيح الخاطئ (مثل `lvpfh` ← `مرحبا`) والعكس،
-اعتماداً على جدول تخطيط محفوظ داخل `src/app.py` (`EN_TO_AR`). الواجهة بـ PySide6.
+**اكتب صح، حتى لو كتبت غلط.**
 
-## الاستخدام
-- اكتب أو الصق النص في الحقل العلوي، ثم اضغط **تحويل** أو `Ctrl+Enter`.
-- الزر البنفسجي يبدّل الاتجاه (إنجليزي إلى عربي / عربي إلى إنجليزي).
-- اتجاه النص (RTL/LTR) يتبع لغته في الحقلين.
+معرّب هو برنامج بسيط يساعدك على تحويل النص المكتوب بلغة لوحة مفاتيح خاطئة إلى اللغة الصحيحة، بدلًا من إعادة كتابة النص من البداية.
 
-## التشغيل أثناء التطوير
-```bat
+مثال:
+- `lvpfh` ← `مرحبا`
+- `مرحبا` ← `lvpfh`
+
+## ✨ المميزات
+
+- تحويل النص من الإنجليزية إلى العربية والعكس.
+- اختيار اتجاه التحويل بسهولة.
+- واجهة بسيطة باستخدام PySide6.
+- دعم اتجاه الكتابة RTL وLTR تلقائيًا.
+- اختصار `Ctrl + Enter` للتحويل.
+- إضافة للمتصفح تتيح تحويل النص مباشرة من قائمة كليك يمين.
+- مفتوح المصدر.
+
+## 🖥️ الاستخدام
+
+1. افتح برنامج معرّب.
+2. اكتب أو الصق النص في الحقل العلوي.
+3. اضغط على زر **تحويل** أو استخدم `Ctrl + Enter`.
+4. استخدم الزر البنفسجي لتغيير اتجاه التحويل بين العربية والإنجليزية.
+
+## 🧩 إضافة المتصفح
+
+يأتي معرّب مع إضافة تتيح لك تحويل النصوص دون الحاجة إلى فتح البرنامج أو الإضافة نفسها.
+
+**طريقة الاستخدام:**
+1. حدد النص الذي تريد تحويله.
+2. اضغط كليك يمين.
+3. اختر **معرّب**.
+4. سيتم تحويل النص مباشرة.
+
+لمعرفة طريقة تثبيت الإضافة واستخدامها، راجع [README الخاص بالإضافة](extension/README.md).
+
+## ⚙️ التشغيل أثناء التطوير
+
+يتطلب Python 3.10 أو أحدث.
+
+```bash
 pip install -r requirements.txt
-python src\app.py
+python src/app.py
 ```
 
-## البناء (ويندوز)
-1. ضع الخط `IBMPlexSansArabic-Medium.ttf` داخل `fonts\`.
-2. (اختياري) ضع صورتك المصدرية `assets\app_source.png` (يفضّل 1024×1024).
-3. ثبّت [Inno Setup 6.3+](https://jrsoftware.org/isdl.php) و Python 3.10+.
+## 🛠️ بناء البرنامج على Windows
+
+### المتطلبات
+
+- Python 3.10+
+- Inno Setup 6.3+
+- الخط `IBMPlexSansArabic-Medium.ttf`
+
+### خطوات البناء
+
+1. ضع الخط داخل مجلد `fonts/`.
+2. (اختياري) ضع صورة التطبيق `app_source.png` داخل `assets/`، ويفضل أن تكون 1024×1024.
+3. ثبّت [Inno Setup](https://jrsoftware.org/isdl.php).
 4. شغّل `build.bat`.
 
-الناتج في `release\`:
-- `release\dist\Moarrib\Moarrib.exe` — التطبيق.
-- `release\Moarrib-Setup-<الإصدار>.exe` — المثبّت.
+### ملفات البناء الناتجة
 
-لتغيير رقم الإصدار عدّل `APP_VERSION` في `build.bat`.
+- `release/dist/Moarrib/Moarrib.exe` — البرنامج.
+- `release/Moarrib-Setup-<version>.exe` — ملف التثبيت.
 
-## الصور والأيقونات (`tools/make_icons.py`)
-يولّد ما ينقص من: `app_source.png` و `app.ico` و `wizard_large.bmp` و `wizard_small.bmp`
-داخل `assets\`، ويشتقها من `app_source.png`.
-**أي ملف موجود مسبقاً يُتخطى ولا يُكتب فوقه ولا يُعدَّل.** لإعادة توليد ملف احذفه ثم شغّل السكربت.
-النصوص المولَّدة تستخدم الخط `fonts\IBMPlexSansArabic-Medium.ttf`.
+لتغيير رقم الإصدار، عدّل `APP_VERSION` داخل `build.bat`.
 
-## الهيكلة
+## 🎨 الصور والأيقونات
+
+يمكن استخدام السكربت `tools/make_icons.py` لتوليد الملفات التالية من `assets/app_source.png`:
+
+- `app.ico`
+- `wizard_large.bmp`
+- `wizard_small.bmp`
+
+السكربت يتخطى الملفات الموجودة مسبقًا ولا يستبدلها. لإعادة توليد ملف، احذفه أولًا ثم شغّل السكربت.
+
+يستخدم النص المولّد الخط الموجود في `fonts/IBMPlexSansArabic-Medium.ttf`.
+
+### أيقونات الواجهة
+
+ضع أيقونتي النسخ واللصق داخل `assets/ui/` بالأسماء التالية:
+
+- `paste.svg`
+- `copy.svg`
+
+إلى حين إضافتهما، سيظهر النص البديل.
+
+## 📁 هيكل المشروع
+
+```text
+Moarrib/
+├── src/
+│   └── app.py
+├── assets/
+│   ├── app_source.png
+│   ├── app.ico
+│   ├── wizard_large.bmp
+│   ├── wizard_small.bmp
+│   └── ui/
+├── fonts/
+├── installer/
+│   ├── installer.iss
+│   └── fonts_section.inc
+├── tools/
+│   ├── make_icons.py
+│   └── utils.py
+├── extension/
+│   └── README.md
+├── requirements.txt
+├── build.bat
+└── README.md
 ```
-build.bat · requirements*.txt · README.md
-src/app.py            التطبيق
-assets/               app_source.png, app.ico, wizard_*.bmp
-assets/ui/            شعارات وأيقونات الواجهة (SVG) — أضف paste.svg و copy.svg هنا
-fonts/                الخط الأساسي
-installer/            installer.iss, fonts_section.inc
-tools/                make_icons.py, utils.py
-release/              يُنشأ عند البناء
-```
 
-## ملاحظات
-- المثبّت يثبّت الخط ويعرض واجهته به. الترجمة العربية لـ Inno غير رسمية؛ ضع `Arabic.isl` في
-  `Languages` داخل مجلد Inno Setup وستُضاف تلقائياً.
-- أيقونتا اللصق والنسخ: ضعهما في `assets\ui\` باسم `paste.svg` و `copy.svg`، وإلى ذلك الحين يظهر نص بديل.
+## 📝 ملاحظات
+
+- المثبّت يثبت الخط ويستخدمه في واجهته.
+- الترجمة العربية لبرنامج Inno Setup غير رسمية. لإضافتها، ضع ملف `Arabic.isl` داخل مجلد `Languages` في مجلد تثبيت Inno Setup، وسيتم تضمينه تلقائيًا.
+
+## 📄 License
+
+هذا المشروع مرخص بموجب **MIT License**.
+
+راجع ملف [LICENSE](LICENSE) لمعرفة التفاصيل.
