@@ -1,0 +1,165 @@
+/* popup.css — تصميم معرب (النسخة الداكنة). 1rem = 8px = 10 وحدات من التصميم الأصلي 800×600 */
+@font-face {
+  font-family: "Moarrib Plex";
+  src: local("IBM Plex Sans Arabic Medium"), local("IBMPlexSansArabic-Medium"),
+       url("fonts/IBMPlexSansArabic-Medium.ttf") format("truetype");
+  font-weight: 400 600;
+}
+
+:root {
+  --bg: #111827;
+  --panel: #1f2937;
+  --green: #34d399;
+  --green-hover: #4ade80;
+  --green-press: #2bb987;
+  --purple: #a5b4fc;
+  --purple-hover: #c7d2fe;
+  --purple-press: #8f9ff0;
+  --label: #8b9cf0;
+  --text: #e5e7eb;
+  --r: 3rem;
+}
+
+html { font-size: 8px; }
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  width: 80rem;   /* 640px */
+  height: 60rem;  /* 480px */
+  overflow: hidden;
+  background: var(--bg);
+}
+
+body {
+  padding: 5.8rem 7.5rem 7.2rem;
+  font-family: "Moarrib Plex", "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  color: var(--text);
+  user-select: none;
+}
+
+/* الترويسة: الشعار (يمين) ثم الشعار الفرعي */
+header {
+  height: 4.3rem;
+  margin-bottom: 4.9rem;
+  display: flex;
+  align-items: center;
+  gap: 2.4rem;
+}
+.logo   { width: 12.8rem; display: block; }
+.slogan { width: 8.1rem;  display: block; }
+
+/* الحقلان */
+.box {
+  position: relative;
+  background: var(--panel);
+  width: 100%;
+}
+.box-in  { height: 12rem; border-radius: var(--r) 0 var(--r) 0; }   /* أعلى-يسار وأسفل-يمين */
+.box-out { height: 17rem; border-radius: 0 var(--r) 0 var(--r); }   /* أعلى-يمين وأسفل-يسار */
+
+.box-title {
+  position: absolute;
+  top: 1.7rem;
+  right: 2.5rem;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  color: var(--label);
+  pointer-events: none;
+}
+
+.icon-btn {
+  position: absolute;
+  top: 1.7rem;
+  left: 2.5rem;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  color: var(--green);
+}
+.icon-btn:hover { color: var(--green-hover); }
+.icon-btn:focus-visible { outline: 0.2rem solid var(--purple); outline-offset: 0.2rem; border-radius: 0.4rem; }
+.icon-btn svg { grid-area: 1 / 1; width: 1.8rem; height: 1.8rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.icon-btn .ok { display: none; }
+.icon-btn.done .ico { display: none; }
+.icon-btn.done .ok { display: block; }
+
+textarea {
+  position: absolute;
+  top: 3.8rem;      /* تحت صف العنوان والأيقونة */
+  bottom: 1.2rem;   /* بعيداً عن الزوايا المستديرة حتى لا يُقصّ السكرول */
+  left: 0;
+  right: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0.8rem 2.2rem 0.4rem;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  resize: none;
+  color: var(--text);
+  caret-color: var(--green);
+  font: inherit;
+  font-size: 1.9rem;
+  line-height: 1.6;
+  user-select: text;
+  /* تلاشٍ ناعم عند الحافتين بدل قصّ السطر بحدّة أثناء التمرير */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 0.9rem, #000 calc(100% - 0.9rem), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 0.9rem, #000 calc(100% - 0.9rem), transparent 100%);
+}
+textarea::selection { background: var(--purple); color: var(--bg); }
+
+/* شريط التمرير: رفيع، شفاف المسار، ومقبض مستدير بلون الواجهة */
+textarea::-webkit-scrollbar { width: 1rem; height: 1rem; }
+textarea::-webkit-scrollbar-track { background: transparent; }
+textarea::-webkit-scrollbar-corner { background: transparent; }
+textarea::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+textarea::-webkit-scrollbar-thumb {
+  background-color: rgba(165, 180, 252, 0.28);   /* البنفسجي بشفافية */
+  background-clip: padding-box;
+  border: 0.3rem solid transparent;              /* يجعل المقبض أنحف ويبعده عن الحافة */
+  border-radius: 1rem;
+  min-height: 3rem;
+}
+textarea::-webkit-scrollbar-thumb:hover  { background-color: rgba(165, 180, 252, 0.55); }
+textarea::-webkit-scrollbar-thumb:active { background-color: var(--purple); }
+/* متصفحات بلا ::-webkit-scrollbar (مثل Firefox) */
+@supports not selector(::-webkit-scrollbar) {
+  textarea { scrollbar-width: thin; scrollbar-color: rgba(165, 180, 252, 0.4) transparent; }
+}
+
+/* صف الأزرار: الاتجاه (يمين) + تحويل */
+.row {
+  display: flex;
+  gap: 1.8rem;
+  margin: 1.9rem 0;
+  height: 5rem;
+}
+.btn {
+  height: 100%;
+  border: 0;
+  border-radius: 2.5rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: background-color 0.12s;
+}
+.btn img { display: block; pointer-events: none; }
+.btn img[hidden] { display: none; }
+.btn:focus-visible { outline: 0.25rem solid var(--text); outline-offset: 0.2rem; }
+
+.btn-mode    { width: 18rem; background: var(--purple); }
+.btn-mode img { width: 10.5rem; }
+.btn-mode:hover  { background: var(--purple-hover); }
+.btn-mode:active { background: var(--purple-press); }
+
+.btn-convert { flex: 1; background: var(--green); }
+.btn-convert img { width: 9.6rem; }
+.btn-convert:hover  { background: var(--green-hover); }
+.btn-convert:active { background: var(--green-press); }
